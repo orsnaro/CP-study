@@ -1,13 +1,13 @@
---https://leetcode.com/problems/employees-whose-manager-left-the-company/?envType=study-plan-v2&envId=top-sql-50
-
+-- https://leetcode.com/problems/exchange-seats/?envType=study-plan-v2&envId=top-sql-50
 -- Write your PostgreSQL query statement below
 select 
-    employee_id
-from 
-    employees
-where 
-    manager_id not in (select employee_id from employees)  -- or cte
-    and manager_id is not null 
-    and salary < 30000
+    case 
+        when id % 2 = 0 then id - 1 
+        when id = max(id) over() and id % 2 <> 0 then id 
+        else id + 1 
+    end as id,
+    student
+from
+    Seat
 order by 
-    employee_id
+    id
